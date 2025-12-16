@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刷题计时器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 刷题计时器</h1>
+            <div id="currentDateTime" class="datetime-display"></div>
+        </header>
+
+        <!-- 主界面 -->
+        <div id="mainView" class="view active">
+            <div class="card">
+                <h2>开始新的刷题</h2>
+                <form id="startForm">
+                    <div class="form-row">
+                        <div class="form-group form-group-flex">
+                            <label for="module">选择模块：</label>
+                            <select id="module" required>
+                                <option value="">请选择...</option>
+                                <option value="常识判断">常识判断</option>
+                                <option value="政治理论">政治理论</option>
+                                <option value="言语理解">言语理解</option>
+                                <option value="数量关系">数量关系</option>
+                                <option value="资料分析">资料分析</option>
+                                <option value="判断推理">判断推理</option>
+                            </select>
+                        </div>
+                        <div class="form-group form-group-flex">
+                            <label for="questionCount">题目数量：</label>
+                            <input type="number" id="questionCount" min="1" max="200" value="20" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group form-group-flex">
+                            <label for="timerMode">计时模式：</label>
+                            <select id="timerMode" onchange="toggleCountdownInput()">
+                                <option value="stopwatch">正计时</option>
+                                <option value="countdown">倒计时</option>
+                            </select>
+                        </div>
+                        <div class="form-group form-group-flex" id="countdownGroup" style="display: none;">
+                            <label for="countdownMinutes">倒计时时长（分钟）：</label>
+                            <input type="number" id="countdownMinutes" min="1" max="180" value="30">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">开始计时</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>快捷操作</h2>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="showHistory()">📊 查看历史记录</button>
+                    <button class="btn btn-secondary" onclick="showStatistics()">📈 数据分析</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 计时界面 -->
+        <div id="timerView" class="view">
+            <div class="card timer-card">
+                <div class="timer-info">
+                    <h2 id="currentModule">模块名称</h2>
+                    <p>题目数量：<span id="currentCount">0</span></p>
+                    <p id="timerModeDisplay"></p>
+                </div>
+                <div class="timer-display">
+                    <div id="timerDisplay">00:00:00</div>
+                </div>
+                <div class="button-group">
+                    <button id="pauseBtn" class="btn btn-warning" onclick="togglePause()">⏸ 暂停</button>
+                    <button class="btn btn-success" onclick="finishTimer()">✓ 完成</button>
+                    <button class="btn btn-danger" onclick="cancelTimer()">✗ 取消</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 历史记录界面 -->
+        <div id="historyView" class="view">
+            <div class="card">
+                <div class="view-header">
+                    <h2>📊 历史记录</h2>
+                    <button class="btn btn-small" onclick="showMain()">返回</button>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="exportToTxt()">💾 导出TXT</button>
+                    <button class="btn btn-secondary" id="importTxt">📂 导入TXT</button>
+                    <button class="btn btn-danger" onclick="clearHistory()">🗑️ 清空记录</button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </div>
+
+        <!-- 数据分析界面 -->
+        <div id="statisticsView" class="view">
+            <div class="card">
+                <div class="view-header">
+                    <h2>📈 数据分析</h2>
+                    <button class="btn btn-small" onclick="showMain()">返回</button>
+                </div>
+                <div id="statisticsContent">
+                    <div class="stats-summary">
+                        <div class="stat-item">
+                            <h3>总刷题次数</h3>
+                            <p id="totalSessions">0</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>总题目数</h3>
+                            <p id="totalQuestions">0</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>总用时</h3>
+                            <p id="totalTime">0小时</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3>各模块刷题统计</h3>
+                        <canvas id="moduleChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>平均用时（分钟/题）</h3>
+                        <canvas id="timeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
